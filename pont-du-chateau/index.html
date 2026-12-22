@@ -1,3 +1,386 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inauguration FORMAPELEC — Pont-du-Château</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#F6F8FB;color:#001E4D;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:20px}</style></head>
-<body><div><h1>Inauguration de Pont-du-Château</h1><p>Mardi 16 mars 2027 · 10 h 30</p><p>Le site de l'inauguration sera en ligne très prochainement.</p></div></body></html>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inauguration FORMAPELEC — Pont-du-Château</title><link rel="icon" href="img/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marine:#001E4D;--marine2:#00153F;--bleu:#3082DB;--ciel:#EAF2FC;--gris:#5B6475;--fond:#F6F8FB;--blanc:#fff;--afaire:#FFF3B0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Outfit',system-ui,sans-serif;color:var(--marine);background:var(--fond);line-height:1.55;overflow-x:hidden}
+a{color:var(--bleu)}
+img{max-width:100%;display:block}
+.af{background:var(--afaire);padding:0 .3em;border-radius:3px;font-weight:500}
+/* barre */
+header{position:sticky;top:0;z-index:20;background:var(--blanc);border-bottom:1px solid #E3E8F0}
+.barre{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 18px}
+.barre img{height:30px;width:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--marine);font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--ciel)}
+nav a.actif{background:var(--marine);color:#fff}
+@media(max-width:760px){.barre{flex-direction:column;align-items:stretch;gap:8px}.barre img{height:26px;align-self:center}nav{justify-content:flex-start}}
+section.vue{display:none}
+section.vue.actif{display:block}
+.cadre{max-width:1080px;margin:0 auto;padding:48px 20px}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.chapo{color:var(--gris);font-size:18px;margin:0 0 32px;max-width:720px}
+.etiquette{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu);margin-bottom:10px}
+/* héros */
+.heros{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--marine)}
+.heros video,.heros .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heros:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,77,.25) 0%,rgba(0,30,77,.55) 45%,rgba(0,21,63,.95) 100%)}
+.heros .contenu{position:relative;z-index:2;max-width:1080px;margin:0 auto;width:100%;padding:40px 20px 48px}
+.heros .logo{height:44px;width:auto;margin-bottom:28px}
+.heros .sur{font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#BFD8F6}
+.heros h1{font-size:clamp(34px,6vw,64px);line-height:1.04;margin:10px 0 18px;font-weight:800;max-width:900px}
+.date{font-size:clamp(56px,13vw,150px);font-weight:800;line-height:.9;letter-spacing:-.03em;margin:6px 0 6px}
+.date span{color:var(--bleu)}
+.quand{font-size:clamp(18px,2.4vw,24px);font-weight:500;margin-bottom:24px}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px;text-decoration:none;background:var(--bleu);color:#fff}
+.btn.clair{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.contour{background:transparent;color:var(--marine);border:1.5px solid var(--marine)}
+.rebours{display:flex;gap:10px;margin:0 0 26px}
+.rebours div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;min-width:78px;text-align:center}
+.rebours b{display:block;font-size:28px;line-height:1}
+.rebours small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#BFD8F6}
+/* cartes */
+.grille{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.carte{background:#fff;border:1px solid #E3E8F0;border-radius:16px;padding:24px}
+.carte h3{margin:0 0 8px;font-size:20px}
+.carte p{margin:0;color:var(--gris)}
+.chiffre{font-size:34px;font-weight:800;color:var(--bleu);line-height:1}
+/* rocher */
+.encart{display:grid;grid-template-columns:1.15fr 1fr;background:var(--marine);color:#fff;border-radius:20px;overflow:hidden}
+.encart img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.encart .txt{padding:34px}
+.encart .etiquette{color:#8FC0F2}
+.encart h3{font-size:clamp(24px,3vw,32px);margin:0 0 12px;line-height:1.15}
+.encart p{color:#D6E4F5;margin:0 0 12px}
+@media(max-width:760px){.encart{grid-template-columns:1fr}.encart img{min-height:220px}}
+.legende{font-size:13px;color:var(--gris);margin-top:8px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.galerie figure{margin:0;border-radius:12px;overflow:hidden;background:#dde4ee;cursor:zoom-in}
+.galerie img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .3s}
+.galerie figure:hover img{transform:scale(1.04)}
+.video{border-radius:18px;overflow:hidden;background:#000}
+.video video{width:100%;display:block}
+/* programme */
+.frise{list-style:none;margin:0;padding:0;border-left:3px solid var(--ciel);margin-left:10px}
+.frise li{position:relative;padding:0 0 28px 30px}
+.frise li:before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--bleu)}
+.frise .h{font-weight:800;font-size:22px;color:var(--bleu)}
+.frise h3{margin:2px 0 4px;font-size:20px}
+.frise p{margin:0;color:var(--gris)}
+/* logos */
+.murlogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tuile{background:#fff;border:1px dashed #C6D2E3;border-radius:14px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--gris);font-size:14px}
+.tuile b{color:var(--marine);font-size:18px}
+.tuile.hote{border:2px solid var(--bleu);background:var(--ciel)}
+.tuile img{max-height:60px;width:auto}
+/* accès */
+.plan{height:280px;border-radius:16px;background:repeating-linear-gradient(45deg,#E8EEF6 0 14px,#F1F5FA 14px 28px);display:flex;align-items:center;justify-content:center;color:var(--gris);text-align:center;padding:20px}
+/* inscription */
+.formfaux{background:#fff;border-radius:18px;border:1px solid #E3E8F0;padding:28px}
+.champ{border-bottom:1px solid #EEF1F6;padding:12px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.champ span:last-child{color:var(--gris);font-size:14px}
+.apercu{background:var(--afaire);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.etape{border-top:1px solid #EEF1F6;padding:18px 0}
+.etape .num{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bleu);margin-bottom:10px}
+#form label{display:block;margin:0 0 12px;font-weight:500}
+#form i{color:#C0392B;font-style:normal}
+#form select,#form input[type=text],#form input[type=email],#form input[type=tel],#form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:11px 12px;border:1px solid #CBD5E3;border-radius:10px;background:#fff;color:var(--marine)}
+#form input[type=file]{display:block;margin-top:6px;font:inherit;font-size:14px}
+.choix label{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;margin:0 0 8px!important}
+.choix input{margin-top:4px;accent-color:var(--bleu)}
+.choix .q{display:block;font-weight:500;margin-bottom:8px}
+.aide{font-size:14px;color:var(--gris);margin:4px 0 0}
+.si{display:none}.si.vu{display:block}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.billet{display:none;margin-top:20px;border:2px dashed var(--bleu);border-radius:16px;padding:22px;background:var(--ciel)}
+.billet.vu{display:block}
+.billet h3{margin:0 0 6px}
+footer{background:var(--marine2);color:#BFD0E8;font-size:14px}
+footer .cadre{padding:28px 20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{height:28px;width:auto}
+/* visionneuse */
+#vision{position:fixed;inset:0;background:rgba(0,10,30,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+#vision.ouvert{display:flex}
+#vision img{max-height:90vh;width:auto;border-radius:8px}
+.bandeau-travail{background:var(--afaire);color:#5a4a00;font-size:13px;text-align:center;padding:6px 12px}
+.chrono{display:grid;gap:22px}
+.jalon{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.jalon .an{font-size:34px;font-weight:800;color:var(--bleu);line-height:1}
+.jalon .an small{display:block;font-size:14px;font-weight:600;color:var(--gris);margin-top:6px}
+.jalon h3{margin:0 0 6px;font-size:21px}
+@media(max-width:760px){.jalon{grid-template-columns:1fr;gap:6px}}
+.cadrephoto{min-height:300px;background:repeating-linear-gradient(45deg,#0B2B5E 0 14px,#0E3168 14px 28px);display:flex;align-items:center;justify-content:center;text-align:center;color:#BFD8F6;padding:24px;font-size:15px}
+.vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.vids p{margin:8px 0 0;color:var(--gris);font-size:14px}
+</style></head><body>
+<div class="bandeau-theme" style="display:flex;align-items:center;gap:20px;box-sizing:border-box;width:100%;min-height:132px;margin:0 0 16px;padding:14px 28px;background:#001e4d;color:#fff;font-family:Georgia,serif;position:relative;z-index:1"><svg viewBox="0 0 64 72" width="92" height="100" aria-hidden="true" style="flex:none;background:#ffffffe6;border-radius:50%;padding:6px"><path d="M8 72 Q8 46 30 44 Q52 46 52 72 Z" fill="#1f3a68"/><path d="M24 45 L30 56 L36 45 Z" fill="#fff"/><path d="M28.5 48 L31.5 48 L32.5 62 L30 66 L27.5 62 Z" fill="#b03a2e"/><circle cx="15" cy="27" r="3" fill="#f1c6a0"/><circle cx="45" cy="27" r="3" fill="#f1c6a0"/><circle cx="30" cy="26" r="15" fill="#f1c6a0"/><path d="M15 24 Q15 9 30 9 Q45 9 45 24 Q43 16 30 15.5 Q17 16 15 24 Z" fill="#a9a9a9"/><path d="M16 28 Q17 42 30 42 Q43 42 44 28 Q41 34 34 33.5 Q30 32.5 26 33.5 Q19 34 16 28 Z" fill="#a9a9a9"/><path d="M26.5 37 Q30 39 33.5 37" fill="none" stroke="#2b2b2b" stroke-width="1.2"/><circle cx="24" cy="25" r="1.3" fill="#2b2b2b"/><circle cx="36" cy="25" r="1.3" fill="#2b2b2b"/><circle cx="24" cy="25" r="4.6" fill="none" stroke="#2b2b2b" stroke-width="1.3"/><circle cx="36" cy="25" r="4.6" fill="none" stroke="#2b2b2b" stroke-width="1.3"/><path d="M28.6 25 H31.4" stroke="#2b2b2b" stroke-width="1.3"/><path d="M40 55 H63" stroke="#c0392b" stroke-width="4"/><path d="M52 55 L46 64 M52 55 L58 64" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="55" r="3" fill="#8e2a20"/></svg><div style="min-width:0"><div style="font:600 13px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85">FORMAPELEC</div><div style="font-size:30px;line-height:1.15;font-weight:600">Inauguration Pont-du-Château</div></div><img src="data:image/png;base64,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" alt="FORMAPELEC" style="margin-left:auto;height:34px;width:auto;flex:none"></div>
+
+<div class="bandeau-travail">Version de travail — les éléments <span class="af">surlignés</span> restent à confirmer.</div>
+<header><div class="barre"><img src="img/logo.png" alt="FORMAPELEC">
+<nav id="menu"><a href="#invitation">Invitation</a><a href="#programme">Programme</a><a href="#le-site">Le site</a><a href="#partenaires">Partenaires</a><a href="#acces">Accès</a><a href="#hotels">Hôtels</a><a href="#inscription">Inscription</a><a href="#photos">Photos &amp; vidéos</a></nav></div></header>
+
+<section class="vue" id="v-invitation">
+  <div class="heros">
+    <img class="poster" src="img/poster.jpg" alt="">
+    <video autoplay muted loop playsinline poster="img/poster.jpg"><source src="media/bandeau.mp4" type="video/mp4"></video>
+    <div class="contenu">
+      <img class="logo" src="img/logo-blanc.png" alt="FORMAPELEC">
+      <div class="sur">FORMAPELEC vous invite</div>
+      <h1>Inauguration des extensions et de la modernisation du site de <span style="white-space:nowrap">Pont-du-Château</span></h1>
+      <div class="date">16<span>.</span>03<span>.</span>2027</div>
+      <div class="quand">Mardi 16 mars 2027 · 10 h 30 · accueil, présentation, coupure du ruban, buffet</div>
+      <div class="rebours" id="rebours"></div>
+      <div class="boutons"><a class="btn" href="#inscription">Je confirme ma présence</a><a class="btn clair" href="#programme">Voir le programme</a></div>
+    </div>
+  </div>
+  <div class="cadre">
+    <span class="etiquette">Le mot de la direction</span>
+    <h2>Fin des travaux : un site agrandi et modernisé</h2>
+    <p class="chapo">Les travaux d'extension et de modernisation du site de Pont-du-Château sont achevés. Nous avons le plaisir de vous convier à leur inauguration, en présence de nos partenaires, des entreprises et des représentants de la profession. <span class="af">Texte d'accueil à valider par Henri Perez.</span></p>
+    <div class="encart">
+      <div class="cadrephoto"><div><b style="font-size:18px;color:#fff">Photo de Christian Fazzino</b><br>emplacement réservé — photo et accord de diffusion à obtenir</div></div>
+      <div class="txt">
+        <span class="etiquette">Invité d'honneur</span>
+        <h3>Christian Fazzino coupera le ruban</h3>
+        <p>Ancien stagiaire de FORMAPELEC, <strong>Christian Fazzino</strong> est devenu une légende de la pétanque mondiale : il a été désigné meilleur joueur du XXe siècle.</p>
+        <p>Il sera parmi nous pour la coupure du ruban.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vue" id="v-programme">
+  <div class="cadre">
+    <span class="etiquette">Mardi 16 mars 2027</span>
+    <h2>Programme de la matinée</h2>
+    <p class="chapo">Le déroulé détaillé sera précisé dans les prochaines semaines.</p>
+    <ul class="frise">
+      <li><div class="h">10 h 30</div><h3>Accueil des invités</h3><p>Café d'accueil et remise des badges.</p></li>
+      <li><div class="h"><span class="af">11 h 00</span></div><h3>Présentation des travaux</h3><p>Les extensions, la modernisation du site et les formations. <span class="af">Intervenants et ordre protocolaire à préciser.</span></p></li>
+      <li><div class="h"><span class="af">11 h 45</span></div><h3>Coupure du ruban</h3><p>Avec Christian Fazzino, invité d'honneur.</p></li>
+      <li><div class="h"><span class="af">12 h 00</span></div><h3>Visite et buffet</h3><p>Découverte des nouveaux espaces et du plateau technique, puis buffet.</p></li>
+    </ul>
+    <p class="legende">Tenue de ville. Casque et chaussures de sécurité fournis pour la visite du plateau technique <span class="af">(à confirmer)</span>.</p>
+  </div>
+</section>
+
+<section class="vue" id="v-le-site">
+  <div class="cadre">
+    <span class="etiquette">Pont-du-Château (Puy-de-Dôme)</span>
+    <h2>Un site qui grandit</h2>
+    <p class="chapo">Les grandes étapes du site de FORMAPELEC à Pont-du-Château. <span class="af">Description des nouveaux espaces et chiffres clés à compléter.</span></p>
+    <div class="chrono">
+      <div class="jalon"><div class="an">2018<small>22 mai</small></div><div><h3>Inauguration des nouveaux locaux</h3><p class="legende">Dévoilement de la plaque et coupure du ruban.</p></div></div>
+      <div class="jalon"><div class="an">HTA<small><span class="af">date à confirmer</span></small></div><div><h3>Inauguration de la plateforme de ligne aérienne HTA</h3><p class="legende">Le plateau technique de lignes aériennes, avec visite en casque.</p></div></div>
+      <div class="jalon"><div class="an">2023<small>5 avril</small></div><div><h3>Inauguration de l'espace administratif et commercial</h3></div></div>
+      <div class="jalon"><div class="an" style="color:var(--marine)">2027<small>16 mars</small></div><div><h3>Fin des travaux d'extension et de modernisation</h3><p class="legende">L'inauguration à laquelle vous êtes convié·e.</p></div></div>
+    </div>
+    <div style="height:44px"></div>
+    <!-- VIDEOS-PRECEDENTES : à remettre quand les fichiers seront reçus -->
+    <div style="height:44px"></div>
+    <h3 style="font-size:24px;margin:0 0 14px">Souvenirs du 22 mai 2018</h3>
+    <div class="galerie">
+      <figure><img src="img/2018-ruban.jpg" alt="Coupure du ruban, 2018"></figure>
+      <figure><img src="img/2018-plaque.jpg" alt="Dévoilement de la plaque"></figure>
+      <figure><img src="img/2018-plaque-fixe.jpg" alt="Plaque d'inauguration des nouveaux locaux"></figure>
+      <figure><img src="img/2018-discours.jpg" alt="Discours devant les invités"></figure>
+      <figure><img src="img/2018-groupe.jpg" alt="Avant la coupure du ruban"></figure>
+      <figure><img src="img/2018-buffet.jpg" alt="Le buffet sous chapiteau"></figure>
+      <figure><img src="img/2018-coussin.jpg" alt="Les ciseaux sur le coussin rouge"></figure>
+    </div>
+    <div style="height:34px"></div>
+    <h3 style="font-size:24px;margin:0 0 14px">Souvenirs de la plateforme HTA</h3>
+    <div class="galerie">
+      <figure><img src="img/2019-ruban.jpg" alt="Coupure du ruban sur la plateforme"></figure>
+      <figure><img src="img/2019-discours.jpg" alt="Prise de parole sur la plateforme"></figure>
+      <figure><img src="img/2019-visite.jpg" alt="Visite casquée de la plateforme"></figure>
+      <figure><img src="img/2019-pylone.jpg" alt="Visite au pied du pylône"></figure>
+      <figure><img src="img/2019-public.jpg" alt="Les invités"></figure>
+      <figure><img src="img/2023-cocktail.jpg" alt="Cocktail, avril 2023"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="vue" id="v-partenaires">
+  <div class="cadre">
+    <span class="etiquette">Ils seront présents</span>
+    <h2>Partenaires, profession et collectivités</h2>
+    <p class="chapo">Les logos apparaissent au fil des confirmations, avec l'accord de chaque organisation.</p>
+    <div class="murlogos">
+      <div class="tuile hote"><img src="img/logo.png" alt="FORMAPELEC"><span style="margin-top:8px">Organisateur</span></div>
+      <div class="tuile"><b>Ville de Pont-du-Château</b><span class="af">logo à fournir</span></div>
+      <div class="tuile"><b>FFIE</b><span class="af">logo à fournir</span></div>
+      <div class="tuile"><b>CSEEE</b><span>Syndicat parisien de l'électricité</span><span class="af">intitulé exact à confirmer</span></div>
+      <div class="tuile"><b>France Travail</b><span class="af">logo à fournir</span></div>
+      <div class="tuile"><b>Enedis</b><span class="af">à confirmer</span></div>
+      <div class="tuile"><b>Entreprise</b><span>à venir</span></div>
+      <div class="tuile"><b>Entreprise</b><span>à venir</span></div>
+      <div class="tuile"><b>Partenaire</b><span>à venir</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="vue" id="v-acces">
+  <div class="cadre">
+    <span class="etiquette">Venir sur le site</span>
+    <h2>Accès</h2>
+    <div class="grille g2">
+      <div class="carte"><h3>Adresse</h3><p><span class="af">Adresse exacte à préciser</span><br>63430 Pont-du-Château</p>
+        <div style="height:14px"></div><h3>Stationnement</h3><p><span class="af">À préciser.</span></p>
+        <div style="height:14px"></div><h3>Venir de loin</h3><p>Gare de Clermont-Ferrand et aéroport de Clermont-Ferrand Auvergne. <span class="af">Navette éventuelle à préciser.</span></p></div>
+      <div class="plan">Plan d'accès<br>(dès que l'adresse est arrêtée)</div>
+    </div>
+  </div>
+</section>
+
+<section class="vue" id="v-hotels">
+  <div class="cadre">
+    <span class="etiquette">Pour les invités venant de loin</span>
+    <h2>Hôtels</h2>
+    <p class="chapo">Une sélection d'hôtels proches du site sera proposée ici, avec les tarifs vérifiés. <span class="af">Sélection et éventuel tarif négocié à définir.</span></p>
+    <div class="grille g3">
+      <div class="carte"><h3>Hôtel 1</h3><p>à venir</p></div>
+      <div class="carte"><h3>Hôtel 2</h3><p>à venir</p></div>
+      <div class="carte"><h3>Hôtel 3</h3><p>à venir</p></div>
+    </div>
+  </div>
+</section>
+<!-- INSCRIPTION -->
+<section class="vue" id="v-inscription">
+  <div class="cadre">
+    <span class="etiquette">Réponse souhaitée avant le <span class="af">1er mars 2027</span></span>
+    <h2>Inscription</h2>
+    <p class="chapo">Inscrivez-vous directement : indiquez vos coordonnées, si vous venez seul·e ou accompagné·e, si vous vous faites représenter, et si d'autres collaborateurs de votre entreprise souhaitent venir.</p>
+    <div class="formfaux" id="form">
+      <div class="apercu"><b>Aperçu du formulaire</b> — modèle de démonstration : rien n'est encore enregistré.</div>
+      <div class="etape">
+        <div class="num">1 / 4 · Vos coordonnées</div>
+        <div class="grille g2" style="gap:0 16px">
+          <label>Prénom <i>*</i><input type="text" id="f-prenom" autocomplete="given-name"></label>
+          <label>Nom <i>*</i><input type="text" id="f-nom" autocomplete="family-name"></label>
+          <label>Entreprise ou organisme <i>*</i><input type="text" id="f-ent" autocomplete="organization"></label>
+          <label>Fonction<input type="text" autocomplete="organization-title"></label>
+          <label>E-mail <i>*</i><input type="email" id="f-mail" autocomplete="email"></label>
+          <label>Téléphone portable (facultatif)<input type="tel" autocomplete="tel"></label>
+        </div>
+      </div>
+      <div class="etape">
+        <div class="num">2 / 4 · Votre présence le mardi 16 mars 2027</div>
+        <div class="choix">
+          <label><input type="radio" name="pres" value="seul"> Je viens seul·e</label>
+          <label><input type="radio" name="pres" value="acc"> Je viens accompagné·e</label>
+          <label><input type="radio" name="pres" value="remp"> Je ne pourrai pas venir, je me fais représenter</label>
+          <label><input type="radio" name="pres" value="non"> Je ne pourrai pas venir</label>
+        </div>
+        <div class="si" data-si="acc">
+          <label>Qui vous accompagne ? <i>*</i><textarea rows="3" placeholder="Un par ligne : prénom, nom, fonction"></textarea></label>
+        </div>
+        <div class="si" data-si="remp">
+          <label>Prénom et nom de la personne qui vous représente <i>*</i><input type="text"></label>
+          <label>Sa fonction<input type="text"></label>
+          <label>Son e-mail <i>*</i><input type="email"></label>
+        </div>
+        <div class="si" data-si="non">
+          <label>Un mot, une observation (facultatif)<textarea rows="3"></textarea></label>
+        </div>
+      </div>
+      <div class="etape si" data-si="vient">
+        <div class="num">3 / 4 · Vos collaborateurs et votre accueil</div>
+        <div class="choix"><span class="q">D'autres collaborateurs de votre entreprise souhaitent-ils venir ?</span>
+          <label><input type="radio" name="collab" value="non" checked> Non</label>
+          <label><input type="radio" name="collab" value="oui"> Oui</label></div>
+        <div class="si" data-si="collab">
+          <label>Leurs noms<textarea rows="3" placeholder="Un par ligne : prénom, nom, fonction — vous pourrez les préciser plus tard"></textarea></label>
+          <p class="aide">Les noms peuvent rester à définir : indiquez au moins leur nombre, nous reviendrons vers vous.</p>
+        </div>
+        <label>Régime alimentaire ou allergies<input type="text" placeholder="Laisser vide si aucun"></label>
+        <div class="choix"><span class="q">Vos besoins</span>
+          <label><input type="checkbox"> Une place de stationnement</label>
+          <label><input type="checkbox"> Un accès adapté (mobilité réduite)</label>
+          <label><input type="checkbox"> Une chambre d'hôtel</label></div>
+      </div>
+      <div class="etape si" data-si="vient">
+        <div class="num">4 / 4 · Votre entreprise parmi les participants</div>
+        <div class="choix"><span class="q">Souhaitez-vous que le logo de votre entreprise apparaisse parmi les entreprises participantes ?</span>
+          <label><input type="radio" name="logo" value="oui"> Oui</label>
+          <label><input type="radio" name="logo" value="non"> Non</label></div>
+        <div class="si" data-si="logo">
+          <label>Logo de votre entreprise (PNG, SVG ou JPG)<input type="file" accept=".png,.svg,.jpg,.jpeg"></label>
+          <p class="aide">Pas de logo sous la main ? Envoyez-le plus tard, nous le récupérerons.</p>
+        </div>
+        <div class="choix"><label><input type="checkbox"> J'accepte d'être photographié·e pendant l'inauguration et que ces photos soient diffusées par FORMAPELEC</label></div>
+        <p class="aide">Vos coordonnées servent uniquement à l'organisation de l'inauguration et ne sont jamais affichées sur le site. <span class="af">Mention sur les données personnelles à faire valider.</span></p>
+      </div>
+      <button class="btn" id="f-envoi" disabled>Envoyer mon inscription</button>
+      <div id="f-billet" class="billet"></div>
+    </div>
+    <p class="legende">Contact : <span class="af">adresse et téléphone de contact à définir</span>.</p>
+  </div>
+</section>
+
+<section class="vue" id="v-photos">
+  <div class="cadre">
+    <span class="etiquette">Retour en images</span>
+    <h2>Photos et vidéos de l'inauguration</h2>
+    <p class="chapo">Après l'inauguration du mardi 16 mars 2027, retrouvez ici l'album de la manifestation, à revoir et à télécharger. Vous pourrez aussi y déposer vos propres photos et vidéos.</p>
+    <div class="grille g3">
+      <div class="carte"><h3>Déposer</h3><p>Glissez vos photos et vidéos dans la zone de dépôt, choisissez-les, ou collez-les (Ctrl+V). Plusieurs à la fois. Indiquez votre nom, une légende si vous le souhaitez, et le moment : avant, pendant ou après l'inauguration.</p></div>
+      <div class="carte"><h3>Formats</h3><p>Photos jusqu'à 12 Mo, vidéos jusqu'à 25 Mo (MP4, MOV ou WebM, environ une minute filmée au téléphone). Plus long : envoyez-la par mail à FORMAPELEC.</p></div>
+      <div class="carte"><h3>Validation</h3><p>Rien n'est publié sans l'accord de FORMAPELEC : chaque photo ou vidéo est vérifiée avant d'apparaître dans l'album. Vous cochez au dépôt votre accord de publication.</p></div>
+    </div>
+    <div style="height:24px"></div>
+    <div class="galerie">
+      <div class="tuile" style="height:auto;aspect-ratio:4/3">Photos à venir</div>
+      <div class="tuile" style="height:auto;aspect-ratio:4/3">Photos à venir</div>
+      <div class="tuile" style="height:auto;aspect-ratio:4/3">Vidéo à venir</div>
+    </div>
+    <p class="legende"><span class="af">Dépôt et album actifs dès la mise en ligne du site de l'inauguration.</span></p>
+  </div>
+</section>
+
+<footer><div class="cadre"><img src="img/logo-blanc.png" alt="FORMAPELEC"><span>Inauguration du site de Pont-du-Château · Mardi 16 mars 2027 · 10 h 30</span></div></footer>
+<div id="vision"><img alt=""></div>
+<script>
+(function(){
+  const vues=['invitation','programme','le-site','partenaires','acces','hotels','inscription','photos'];
+  function montrer(){
+    let h=(location.hash||'#invitation').slice(1); if(!vues.includes(h)) h='invitation';
+    vues.forEach(v=>document.getElementById('v-'+v).classList.toggle('actif',v===h));
+    document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+h));
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',montrer); montrer();
+
+  const cible=new Date('2027-03-16T10:30:00+01:00').getTime(), box=document.getElementById('rebours');
+  function tic(){
+    let d=Math.max(0,cible-Date.now())/1000;
+    const j=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60);
+    box.innerHTML=[[j,'jours'],[h,'heures'],[m,'minutes']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+  }
+  tic(); setInterval(tic,30000);
+
+
+  const go=document.getElementById('f-envoi'),bi=document.getElementById('f-billet'),val=id=>document.getElementById(id).value.trim();
+  const radio=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'';
+  const etat=()=>{const p=radio('pres'),vient=p==='seul'||p==='acc'||p==='remp';
+    document.querySelectorAll('#form .si').forEach(el=>{const c=el.dataset.si;el.classList.toggle('vu',c===p||(c==='vient'&&vient)||(c==='collab'&&radio('collab')==='oui')||(c==='logo'&&radio('logo')==='oui'));});
+    go.disabled=!(val('f-prenom')&&val('f-nom')&&val('f-ent')&&/.+@.+\..+/.test(val('f-mail'))&&p);};
+  document.querySelectorAll('#form input,#form textarea').forEach(el=>{el.addEventListener('input',etat);el.addEventListener('change',etat);});
+  go.addEventListener('click',e=>{e.preventDefault();const p=radio('pres');
+    const t={seul:'Votre inscription est enregistrée. À très bientôt !',acc:'Votre inscription et celle de vos accompagnants sont enregistrées.',remp:'Merci : la personne qui vous représente recevra sa confirmation.',non:'Merci de nous avoir prévenus. Vous nous manquerez !'}[p];
+    bi.innerHTML='<h3>Inscription enregistrée (aperçu)</h3><p>'+val('f-prenom')+' '+val('f-nom')+' · '+val('f-ent')+'</p><p>'+t+'</p><p class="aide">Dans la version définitive : un mail de confirmation avec un lien personnel pour modifier l\'inscription.</p>';
+    bi.classList.add('vu');});
+  const vis=document.getElementById('vision');
+  document.querySelectorAll('.galerie img').forEach(i=>i.addEventListener('click',()=>{vis.querySelector('img').src=i.src;vis.classList.add('ouvert');}));
+  vis.addEventListener('click',()=>vis.classList.remove('ouvert'));
+})();
+</script>
+</body></html>
