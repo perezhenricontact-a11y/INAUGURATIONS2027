@@ -259,18 +259,18 @@ footer img{height:28px;width:auto}
     <span class="etiquette">Réponse souhaitée avant le <span class="af">1er mars 2027</span></span>
     <h2>Inscription</h2>
     <p class="chapo">Inscrivez-vous directement : indiquez vos coordonnées, si vous venez seul·e ou accompagné·e, si vous vous faites représenter, et si d'autres collaborateurs de votre entreprise souhaitent venir.</p>
-    <div class="formfaux" id="form">
-      <div class="apercu"><b>Aperçu du formulaire</b> — modèle de démonstration : rien n'est encore enregistré.</div>
+    <div class="formfaux" id="form" data-evt="pdc">
       <div class="etape">
         <div class="num">1 / 4 · Vos coordonnées</div>
         <div class="grille g2" style="gap:0 16px">
-          <label>Prénom <i>*</i><input type="text" id="f-prenom" autocomplete="given-name"></label>
-          <label>Nom <i>*</i><input type="text" id="f-nom" autocomplete="family-name"></label>
-          <label>Entreprise ou organisme <i>*</i><input type="text" id="f-ent" autocomplete="organization"></label>
-          <label>Fonction<input type="text" autocomplete="organization-title"></label>
-          <label>E-mail <i>*</i><input type="email" id="f-mail" autocomplete="email"></label>
-          <label>Téléphone portable (facultatif)<input type="tel" autocomplete="tel"></label>
+          <label>Prénom <i>*</i><input type="text" name="prenom" id="f-prenom" autocomplete="given-name" maxlength="60"></label>
+          <label>Nom <i>*</i><input type="text" name="nom" id="f-nom" autocomplete="family-name" maxlength="80"></label>
+          <label>Entreprise ou organisme <i>*</i><input type="text" name="entreprise" id="f-ent" autocomplete="organization" maxlength="120"></label>
+          <label>Fonction<input type="text" name="fonction" autocomplete="organization-title" maxlength="120"></label>
+          <label>E-mail <i>*</i><input type="email" name="email" id="f-mail" autocomplete="email" maxlength="160"></label>
+          <label>Téléphone portable (facultatif)<input type="tel" name="tel" autocomplete="tel" maxlength="40"></label>
         </div>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       </div>
       <div class="etape">
         <div class="num">2 / 4 · Votre présence le mardi 16 mars 2027</div>
@@ -281,15 +281,15 @@ footer img{height:28px;width:auto}
           <label><input type="radio" name="pres" value="non"> Je ne pourrai pas venir</label>
         </div>
         <div class="si" data-si="acc">
-          <label>Qui vous accompagne ? <i>*</i><textarea rows="3" placeholder="Un par ligne : prénom, nom, fonction"></textarea></label>
+          <label>Qui vous accompagne ? <i>*</i><textarea name="accompagnants" rows="3" maxlength="1000" placeholder="Un par ligne : prénom, nom, fonction"></textarea></label>
         </div>
         <div class="si" data-si="remp">
-          <label>Prénom et nom de la personne qui vous représente <i>*</i><input type="text"></label>
-          <label>Sa fonction<input type="text"></label>
-          <label>Son e-mail <i>*</i><input type="email"></label>
+          <label>Prénom et nom de la personne qui vous représente <i>*</i><input type="text" name="repNom" maxlength="120"></label>
+          <label>Sa fonction<input type="text" name="repFonction" maxlength="120"></label>
+          <label>Son e-mail <i>*</i><input type="email" name="repEmail" maxlength="160"></label>
         </div>
         <div class="si" data-si="non">
-          <label>Un mot, une observation (facultatif)<textarea rows="3"></textarea></label>
+          <label>Un mot, une observation (facultatif)<textarea name="observation" rows="3" maxlength="1500"></textarea></label>
         </div>
       </div>
       <div class="etape si" data-si="vient">
@@ -298,14 +298,14 @@ footer img{height:28px;width:auto}
           <label><input type="radio" name="collab" value="non" checked> Non</label>
           <label><input type="radio" name="collab" value="oui"> Oui</label></div>
         <div class="si" data-si="collab">
-          <label>Leurs noms<textarea rows="3" placeholder="Un par ligne : prénom, nom, fonction — vous pourrez les préciser plus tard"></textarea></label>
+          <label>Leurs noms<textarea name="collaborateurs" rows="3" maxlength="1500" placeholder="Un par ligne : prénom, nom, fonction — vous pourrez les préciser plus tard"></textarea></label>
           <p class="aide">Les noms peuvent rester à définir : indiquez au moins leur nombre, nous reviendrons vers vous.</p>
         </div>
-        <label>Régime alimentaire ou allergies<input type="text" placeholder="Laisser vide si aucun"></label>
+        <label>Régime alimentaire ou allergies<input type="text" name="regime" maxlength="200" placeholder="Laisser vide si aucun"></label>
         <div class="choix"><span class="q">Vos besoins</span>
-          <label><input type="checkbox"> Une place de stationnement</label>
-          <label><input type="checkbox"> Un accès adapté (mobilité réduite)</label>
-          <label><input type="checkbox"> Une chambre d'hôtel</label></div>
+          <label><input type="checkbox" name="besoins" value="Stationnement"> Une place de stationnement</label>
+          <label><input type="checkbox" name="besoins" value="Accès adapté"> Un accès adapté (mobilité réduite)</label>
+          <label><input type="checkbox" name="besoins" value="Chambre d'hôtel"> Une chambre d'hôtel</label></div>
       </div>
       <div class="etape si" data-si="vient">
         <div class="num">4 / 4 · Votre entreprise parmi les participants</div>
@@ -313,13 +313,14 @@ footer img{height:28px;width:auto}
           <label><input type="radio" name="logo" value="oui"> Oui</label>
           <label><input type="radio" name="logo" value="non"> Non</label></div>
         <div class="si" data-si="logo">
-          <label>Logo de votre entreprise (PNG, SVG ou JPG)<input type="file" accept=".png,.svg,.jpg,.jpeg"></label>
+          <label>Logo de votre entreprise (PNG, SVG ou JPG, 3 Mo au plus)<input type="file" id="f-logo" accept=".png,.svg,.jpg,.jpeg,.webp"></label>
           <p class="aide">Pas de logo sous la main ? Envoyez-le plus tard, nous le récupérerons.</p>
         </div>
-        <div class="choix"><label><input type="checkbox"> J'accepte d'être photographié·e pendant l'inauguration et que ces photos soient diffusées par FORMAPELEC</label></div>
-        <p class="aide">Vos coordonnées servent uniquement à l'organisation de l'inauguration et ne sont jamais affichées sur le site. <span class="af">Mention sur les données personnelles à faire valider.</span></p>
+        <div class="choix"><label><input type="checkbox" name="accordPhoto"> J'accepte d'être photographié·e pendant l'inauguration et que ces photos soient diffusées par FORMAPELEC</label></div>
+        <p class="aide">Vos coordonnées servent uniquement à l'organisation de l'inauguration et ne sont jamais affichées sur le site.</p>
       </div>
       <button class="btn" id="f-envoi" disabled>Envoyer mon inscription</button>
+      <p class="aide" id="f-msg" role="status"></p>
       <div id="f-billet" class="billet"></div>
     </div>
     <p class="legende">Contact : <span class="af">adresse et téléphone de contact à définir</span>.</p>
@@ -368,16 +369,27 @@ footer img{height:28px;width:auto}
   tic(); setInterval(tic,30000);
 
 
-  const go=document.getElementById('f-envoi'),bi=document.getElementById('f-billet'),val=id=>document.getElementById(id).value.trim();
-  const radio=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'';
+  const ENVOI_URL='https://script.google.com/macros/s/AKfycbwCbpYopI9I6aJcdQOL7e-xO_SmG9yf-_8qTlePQYsIJSYvNQ9WmPyMjwGrxoi5C7NB/exec',FORMULAIRE=document.getElementById('form');
+  const go=document.getElementById('f-envoi'),bi=document.getElementById('f-billet'),msg=document.getElementById('f-msg'),val=id=>document.getElementById(id).value.trim();
+  const champ=n=>{const e=FORMULAIRE.querySelector('[name='+n+']');return e?e.value.trim():''};
+  const radio=n=>(FORMULAIRE.querySelector('input[name='+n+']:checked')||{}).value||'';
+  const mailOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const etat=()=>{const p=radio('pres'),vient=p==='seul'||p==='acc'||p==='remp';
-    document.querySelectorAll('#form .si').forEach(el=>{const c=el.dataset.si;el.classList.toggle('vu',c===p||(c==='vient'&&vient)||(c==='collab'&&radio('collab')==='oui')||(c==='logo'&&radio('logo')==='oui'));});
-    go.disabled=!(val('f-prenom')&&val('f-nom')&&val('f-ent')&&/.+@.+\..+/.test(val('f-mail'))&&p);};
-  document.querySelectorAll('#form input,#form textarea').forEach(el=>{el.addEventListener('input',etat);el.addEventListener('change',etat);});
-  go.addEventListener('click',e=>{e.preventDefault();const p=radio('pres');
-    const t={seul:'Votre inscription est enregistrée. À très bientôt !',acc:'Votre inscription et celle de vos accompagnants sont enregistrées.',remp:'Merci : la personne qui vous représente recevra sa confirmation.',non:'Merci de nous avoir prévenus. Vous nous manquerez !'}[p];
-    bi.innerHTML='<h3>Inscription enregistrée (aperçu)</h3><p>'+val('f-prenom')+' '+val('f-nom')+' · '+val('f-ent')+'</p><p>'+t+'</p><p class="aide">Dans la version définitive : un mail de confirmation avec un lien personnel pour modifier l\'inscription.</p>';
-    bi.classList.add('vu');});
+    FORMULAIRE.querySelectorAll('.si').forEach(el=>{const c=el.dataset.si;el.classList.toggle('vu',c===p||(c==='vient'&&vient)||(c==='collab'&&radio('collab')==='oui')||(c==='logo'&&radio('logo')==='oui'));});
+    go.disabled=!(val('f-prenom')&&val('f-nom')&&val('f-ent')&&mailOk(val('f-mail'))&&p&&(p!=='acc'||champ('accompagnants'))&&(p!=='remp'||(champ('repNom')&&mailOk(champ('repEmail')))));};
+  FORMULAIRE.querySelectorAll('input,textarea').forEach(el=>{el.addEventListener('input',etat);el.addEventListener('change',etat);});
+  const lireFichier=f=>new Promise((ok,ko)=>{if(!f)return ok('');if(f.size>3*1024*1024)return ko(new Error('logo'));const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ko(r.error);r.readAsDataURL(f)});
+  go.addEventListener('click',async e=>{e.preventDefault();if(go.disabled)return;const p=radio('pres');go.disabled=true;msg.textContent='Envoi en cours…';
+    let logoFichier='';try{logoFichier=radio('logo')==='oui'?await lireFichier((document.getElementById('f-logo').files||[])[0]):''}catch(err){msg.textContent='Le logo dépasse 3 Mo : choisissez un fichier plus léger, ou envoyez-le plus tard.';go.disabled=false;return}
+    const d={action:'inscription',evt:FORMULAIRE.dataset.evt,prenom:val('f-prenom'),nom:val('f-nom'),entreprise:val('f-ent'),fonction:champ('fonction'),email:val('f-mail'),tel:champ('tel'),
+      presence:p,accompagnants:champ('accompagnants'),repNom:champ('repNom'),repFonction:champ('repFonction'),repEmail:champ('repEmail'),observation:champ('observation'),
+      collab:radio('collab'),collaborateurs:champ('collaborateurs'),regime:champ('regime'),besoins:[...FORMULAIRE.querySelectorAll('input[name=besoins]:checked')].map(c=>c.value),
+      logo:radio('logo'),logoFichier,accordPhoto:!!(FORMULAIRE.querySelector('input[name=accordPhoto]')||{}).checked,site:champ('site')};
+    let r=null;try{r=await (await fetch(ENVOI_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})).json()}catch(err){r=null}
+    if(!r||!r.ok){msg.textContent=r&&r.erreur==='champs'?'Vérifiez les champs obligatoires (marqués *) et votre e-mail.':'L\'envoi n\'a pas abouti. Vérifiez votre connexion et réessayez dans un instant.';go.disabled=false;return}
+    msg.textContent='';const t={seul:'Votre inscription est enregistrée. À très bientôt !',acc:'Votre inscription et celle de vos accompagnants sont enregistrées.',remp:'Merci : nous avons bien noté la personne qui vous représente.',non:'Merci de nous avoir prévenus. Vous nous manquerez !'}[p];
+    const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    bi.innerHTML='<h3>Inscription enregistrée</h3><p>'+esc(d.prenom+' '+d.nom)+' · '+esc(d.entreprise)+'</p><p>'+t+'</p>';bi.classList.add('vu');go.textContent='Inscription envoyée';});
   const vis=document.getElementById('vision');
   document.querySelectorAll('.galerie img').forEach(i=>i.addEventListener('click',()=>{vis.querySelector('img').src=i.src;vis.classList.add('ouvert');}));
   vis.addEventListener('click',()=>vis.classList.remove('ouvert'));
