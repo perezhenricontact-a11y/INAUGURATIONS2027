@@ -222,20 +222,22 @@ footer img{height:28px;width:auto}
 <!-- PARTENAIRES -->
 <section class="vue" id="v-partenaires">
   <div class="cadre">
-    <span class="etiquette">Ils seront présents</span>
+    <span class="etiquette">Partenaires et invités</span>
     <h2>Entreprises et partenaires</h2>
-    <p class="chapo">Les logos apparaissent au fil des confirmations, avec l'accord de chaque entreprise.</p>
+    <p class="chapo">Les organisations partenaires ou invitées. La liste évolue au fil des confirmations. <span class="af">Accord de chaque organisation pour son logo à obtenir.</span></p>
     <div class="murlogos">
       <div class="tuile hote"><img src="img/logo.png" alt="FORMAPELEC"><span style="margin-top:8px">Organisateur</span></div>
-      <div class="tuile"><b>Enedis</b><span class="af">logo à fournir</span></div>
+      <div class="tuile"><img src="img/logos/ville-changis.jpg" alt="Logo Commune de Changis-sur-Marne"><span style="margin-top:8px">Commune de Changis-sur-Marne</span></div>
+      <div class="tuile"><img src="img/logos/departement-77.png" alt="Logo Département de Seine-et-Marne"><span style="margin-top:8px">Département de Seine-et-Marne</span></div>
+      <div class="tuile"><img src="img/logos/ffie.svg" alt="Logo FFIE"><span style="margin-top:8px">FFIE</span></div>
+      <div class="tuile"><img src="img/logos/cseee.jpg" alt="Logo CSEEE"><span style="margin-top:8px">CSEEE</span></div>
+      <div class="tuile"><img src="img/logos/serce.png" alt="Logo SERCE"><span style="margin-top:8px">SERCE</span></div>
+      <div class="tuile"><img src="img/logos/enedis.svg" alt="Logo Enedis"><span style="margin-top:8px">Enedis</span></div>
+      <div class="tuile"><img src="img/logos/france-travail.svg" alt="Logo France Travail"><span style="margin-top:8px">France Travail</span></div>
+      <div class="tuile"><img src="img/logos/constructys.png" alt="Logo Constructys"><span style="margin-top:8px">Constructys</span></div>
       <div class="tuile"><b>G4</b><span class="af">nom exact à confirmer</span></div>
       <div class="tuile"><b>Entreprise</b><span>à venir</span></div>
       <div class="tuile"><b>Entreprise</b><span>à venir</span></div>
-      <div class="tuile"><b>Département de Seine-et-Marne</b><span class="af">logo à fournir</span></div>
-      <div class="tuile"><b>FFIE</b><span class="af">logo à fournir</span></div>
-      <div class="tuile"><b>CSEEE</b><span>Syndicat parisien de l'électricité</span><span class="af">intitulé exact à confirmer</span></div>
-      <div class="tuile"><b>France Travail</b><span class="af">logo à fournir</span></div>
-      <div class="tuile"><b>Partenaire</b><span>à venir</span></div>
     </div>
   </div>
 </section>
@@ -378,6 +380,9 @@ footer img{height:28px;width:auto}
   const libelle=()=>{bm.textContent=voulue?'❚❚ Couper la musique':'♪ Écouter la musique';bm.setAttribute('aria-pressed',voulue)};
   const jouer=()=>{if(voulue&&surInvitation()&&!document.hidden){son.volume=.6;son.play().catch(e=>{if(e.name!=='AbortError'){voulue=false;libelle()}})}else son.pause()};
   bm.addEventListener('click',()=>{voulue=!voulue;libelle();jouer()});
+  /* Une vidéo avec commandes coupe la musique et s'arrête quand on change d'onglet */
+  document.querySelectorAll('video[controls]').forEach(v=>v.addEventListener('play',()=>{voulue=false;libelle();son.pause()}));
+  window.addEventListener('hashchange',()=>document.querySelectorAll('video[controls]').forEach(v=>v.pause()));
   window.addEventListener('hashchange',jouer);document.addEventListener('visibilitychange',jouer);
 
 
