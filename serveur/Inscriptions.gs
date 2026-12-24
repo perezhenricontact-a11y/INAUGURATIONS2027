@@ -5,8 +5,8 @@
    (Exécuter en tant que : moi ; Accès : Tout le monde). */
 const ORGANISATEUR = 'perez.henri.contact@gmail.com';
 const EVTS = {
-  changis: { nom: 'Changis-sur-Marne', date: 'mardi 9 février 2027 à 10 h 30', onglet: 'Changis-sur-Marne' },
-  pdc: { nom: 'Pont-du-Château', date: 'mardi 16 mars 2027 à 10 h 30', onglet: 'Pont-du-Château' }
+  changis: { nom: 'Changis-sur-Marne', date: 'vendredi 5 février 2027 à 10 h 30', onglet: 'Changis-sur-Marne' },
+  pdc: { nom: 'Pont-du-Château', date: 'mercredi 17 mars 2027 à 10 h 30', onglet: 'Pont-du-Château' }
 };
 const ENTETES = ['Horodatage', 'Prénom', 'Nom', 'Entreprise', 'Fonction', 'E-mail', 'Téléphone', 'Présence', 'Accompagnants',
   'Représentant', 'Fonction du représentant', 'E-mail du représentant', 'Observation', 'Autres collaborateurs', 'Noms des collaborateurs',

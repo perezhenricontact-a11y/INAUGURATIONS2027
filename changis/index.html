@@ -148,8 +148,8 @@ footer img{height:28px;width:auto}
       <img class="logo" src="img/logo-blanc.png" alt="FORMAPELEC">
       <div class="sur">FORMAPELEC vous invite</div>
       <h1>Inauguration des travaux d'extension et de modernisation du site de <span style="white-space:nowrap">Changis-sur-Marne</span></h1>
-      <div class="date">09<span>.</span>02<span>.</span>2027</div>
-      <div class="quand">Mardi 9 février 2027 · 10 h 30 · présentation suivie d'un buffet</div>
+      <div class="date">05<span>.</span>02<span>.</span>2027</div>
+      <div class="quand">Vendredi 5 février 2027 · 10 h 30 · présentation suivie d'un buffet</div>
       <div class="rebours" id="rebours"></div>
       <div class="boutons">
         <a class="btn" href="#inscription">Je confirme ma présence</a>
@@ -173,7 +173,7 @@ footer img{height:28px;width:auto}
 <!-- PROGRAMME -->
 <section class="vue" id="v-programme">
   <div class="cadre">
-    <span class="etiquette">Mardi 9 février 2027</span>
+    <span class="etiquette">Vendredi 5 février 2027</span>
     <h2>Programme de la matinée</h2>
     <p class="chapo">Le déroulé détaillé sera précisé dans les prochaines semaines.</p>
     <ul class="frise">
@@ -279,7 +279,7 @@ footer img{height:28px;width:auto}
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       </div>
       <div class="etape">
-        <div class="num">2 / 4 · Votre présence le mardi 9 février 2027</div>
+        <div class="num">2 / 4 · Votre présence le vendredi 5 février 2027</div>
         <div class="choix">
           <label><input type="radio" name="pres" value="seul"> Je viens seul·e</label>
           <label><input type="radio" name="pres" value="acc"> Je viens accompagné·e</label>
@@ -337,7 +337,7 @@ footer img{height:28px;width:auto}
   <div class="cadre">
     <span class="etiquette">Retour en images</span>
     <h2>Photos et vidéos de l'inauguration</h2>
-    <p class="chapo">Après l'inauguration du mardi 9 février 2027, retrouvez ici l'album de la manifestation, à revoir et à télécharger. Vous pourrez aussi y déposer vos propres photos et vidéos.</p>
+    <p class="chapo">Après l'inauguration du vendredi 5 février 2027, retrouvez ici l'album de la manifestation, à revoir et à télécharger. Vous pourrez aussi y déposer vos propres photos et vidéos.</p>
     <div class="grille g3">
       <div class="carte"><h3>Déposer</h3><p>Glissez vos photos et vidéos dans la zone de dépôt, choisissez-les, ou collez-les (Ctrl+V). Plusieurs à la fois. Indiquez votre nom, une légende si vous le souhaitez, et le moment : avant, pendant ou après l'inauguration.</p></div>
       <div class="carte"><h3>Formats</h3><p>Photos jusqu'à 12 Mo, vidéos jusqu'à 25 Mo (MP4, MOV ou WebM, environ une minute filmée au téléphone). Plus long : envoyez-la par mail à FORMAPELEC.</p></div>
@@ -356,7 +356,7 @@ footer img{height:28px;width:auto}
 <footer>
   <div class="cadre">
     <img src="img/logo-blanc.png" alt="FORMAPELEC">
-    <span>Inauguration des travaux d'extension et de modernisation · Changis-sur-Marne · Mardi 9 février 2027 · 10 h 30</span>
+    <span>Inauguration des travaux d'extension et de modernisation · Changis-sur-Marne · Vendredi 5 février 2027 · 10 h 30</span>
   </div>
 </footer>
 
@@ -381,7 +381,7 @@ footer img{height:28px;width:auto}
   window.addEventListener('hashchange',jouer);document.addEventListener('visibilitychange',jouer);
 
 
-  const cible=new Date('2027-02-09T10:30:00+01:00').getTime(), box=document.getElementById('rebours');
+  const cible=new Date('2027-02-05T10:30:00+01:00').getTime(), box=document.getElementById('rebours');
   function tic(){
     let d=Math.max(0,cible-Date.now())/1000;
     const j=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60);

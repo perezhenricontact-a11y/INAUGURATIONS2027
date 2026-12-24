@@ -136,8 +136,8 @@ footer img{height:28px;width:auto}
       <img class="logo" src="img/logo-blanc.png" alt="FORMAPELEC">
       <div class="sur">FORMAPELEC vous invite</div>
       <h1>Inauguration des travaux de modernisation du site de <span style="white-space:nowrap">Pont-du-Château</span></h1>
-      <div class="date">16<span>.</span>03<span>.</span>2027</div>
-      <div class="quand">Mardi 16 mars 2027 · 10 h 30 · accueil, présentation, coupure du ruban, buffet</div>
+      <div class="date">17<span>.</span>03<span>.</span>2027</div>
+      <div class="quand">Mercredi 17 mars 2027 · 10 h 30 · accueil, présentation, coupure du ruban, buffet</div>
       <div class="rebours" id="rebours"></div>
       <div class="boutons"><a class="btn" href="#inscription">Je confirme ma présence</a><a class="btn clair" href="#programme">Voir le programme</a><button type="button" class="btn clair" id="musique" aria-pressed="false">♪ Écouter la musique</button>
       <audio id="son" src="media/musique.mp3" loop preload="none"></audio></div>
@@ -161,7 +161,7 @@ footer img{height:28px;width:auto}
 
 <section class="vue" id="v-programme">
   <div class="cadre">
-    <span class="etiquette">Mardi 16 mars 2027</span>
+    <span class="etiquette">Mercredi 17 mars 2027</span>
     <h2>Programme de la matinée</h2>
     <p class="chapo">Le déroulé détaillé sera précisé dans les prochaines semaines.</p>
     <ul class="frise">
@@ -187,7 +187,7 @@ footer img{height:28px;width:auto}
       <div class="jalon"><div class="an">2018<small>22 mai</small></div><div><h3>Inauguration des nouveaux locaux</h3><p class="legende">Dévoilement de la plaque et coupure du ruban.</p></div></div>
       <div class="jalon"><div class="an">HTA<small><span class="af">date à confirmer</span></small></div><div><h3>Inauguration de la plateforme de ligne aérienne HTA</h3><p class="legende">Le plateau technique de lignes aériennes, avec visite en casque.</p></div></div>
       <div class="jalon"><div class="an">2023<small>5 avril</small></div><div><h3>Inauguration de l'espace administratif et commercial</h3></div></div>
-      <div class="jalon"><div class="an" style="color:var(--marine)">2027<small>16 mars</small></div><div><h3>Fin des travaux de modernisation</h3><p class="legende">L'inauguration à laquelle vous êtes convié·e.</p></div></div>
+      <div class="jalon"><div class="an" style="color:var(--marine)">2027<small>17 mars</small></div><div><h3>Fin des travaux de modernisation</h3><p class="legende">L'inauguration à laquelle vous êtes convié·e.</p></div></div>
     </div>
     <div style="height:44px"></div>
     <h3 style="font-size:24px;margin:0 0 14px">Souvenirs du 22 mai 2018</h3>
@@ -277,7 +277,7 @@ footer img{height:28px;width:auto}
         <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       </div>
       <div class="etape">
-        <div class="num">2 / 4 · Votre présence le mardi 16 mars 2027</div>
+        <div class="num">2 / 4 · Votre présence le mercredi 17 mars 2027</div>
         <div class="choix">
           <label><input type="radio" name="pres" value="seul"> Je viens seul·e</label>
           <label><input type="radio" name="pres" value="acc"> Je viens accompagné·e</label>
@@ -335,7 +335,7 @@ footer img{height:28px;width:auto}
   <div class="cadre">
     <span class="etiquette">Retour en images</span>
     <h2>Photos et vidéos de l'inauguration</h2>
-    <p class="chapo">Après l'inauguration du mardi 16 mars 2027, retrouvez ici l'album de la manifestation, à revoir et à télécharger. Vous pourrez aussi y déposer vos propres photos et vidéos.</p>
+    <p class="chapo">Après l'inauguration du mercredi 17 mars 2027, retrouvez ici l'album de la manifestation, à revoir et à télécharger. Vous pourrez aussi y déposer vos propres photos et vidéos.</p>
     <div class="grille g3">
       <div class="carte"><h3>Déposer</h3><p>Glissez vos photos et vidéos dans la zone de dépôt, choisissez-les, ou collez-les (Ctrl+V). Plusieurs à la fois. Indiquez votre nom, une légende si vous le souhaitez, et le moment : avant, pendant ou après l'inauguration.</p></div>
       <div class="carte"><h3>Formats</h3><p>Photos jusqu'à 12 Mo, vidéos jusqu'à 25 Mo (MP4, MOV ou WebM, environ une minute filmée au téléphone). Plus long : envoyez-la par mail à FORMAPELEC.</p></div>
@@ -351,7 +351,7 @@ footer img{height:28px;width:auto}
   </div>
 </section>
 
-<footer><div class="cadre"><img src="img/logo-blanc.png" alt="FORMAPELEC"><span>Inauguration des travaux de modernisation · Pont-du-Château · Mardi 16 mars 2027 · 10 h 30</span></div></footer>
+<footer><div class="cadre"><img src="img/logo-blanc.png" alt="FORMAPELEC"><span>Inauguration des travaux de modernisation · Pont-du-Château · Mercredi 17 mars 2027 · 10 h 30</span></div></footer>
 <div id="vision"><img alt=""></div>
 <script>
 (function(){
@@ -372,7 +372,7 @@ footer img{height:28px;width:auto}
   window.addEventListener('hashchange',jouer);document.addEventListener('visibilitychange',jouer);
 
 
-  const cible=new Date('2027-03-16T10:30:00+01:00').getTime(), box=document.getElementById('rebours');
+  const cible=new Date('2027-03-17T10:30:00+01:00').getTime(), box=document.getElementById('rebours');
   function tic(){
     let d=Math.max(0,cible-Date.now())/1000;
     const j=Math.floor(d/86400),h=Math.floor(d%86400/3600),m=Math.floor(d%3600/60);
